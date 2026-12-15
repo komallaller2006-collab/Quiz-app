@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+    <h2>Quiz Result</h2>
+    {% if latest %}
+        <p>Your score: {{ latest.score }} out of {{ latest.total_questions }}</p>
+    {% else %}
+        <p>No quiz attempts yet.</p>
+    {% endif %}
+
+    {% if results %}
+        <h4>Previous attempts</h4>
+        <ul class="list-group">
+            {% for item in results %}
+                <li class="list-group-item">{{ item.score }} / {{ item.total_questions }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+    <a href="{{ url_for('quiz') }}" class="btn btn-primary mt-3">Retake Quiz</a>
+{% endblock %}
